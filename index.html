@@ -1,13 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <link rel="stylesheet" href="./css/output.css">
-    <script type="module" src="./js/main" defer></script>
+    <script type="module" src="./js/main.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
 </head>
-<body>
-    
+
+<body class="bg-stone-50">
+    <header class="bg-white border-b border-stone-200">
+        <nav class=" px-6 sm:px-10 py-5 flex items-center justify-between">
+
+            <a href="index.html">
+                <span class="text-lg sm:text-4xl font-logo text-green-700 font-bold tracking-wide">FloraDesk</span>
+            </a>
+
+            <button id="addPlant" type="button"
+                class="bg-emerald-800 hover:bg-green-600 px-4 py-3 rounded-md shadow-xl hover:shadow-green-200 hover:py-4 hover:px-5 text-white text-xl font-semibold hover:font-bold font-serif tracking-wide transition-all">+
+                Ajouter un plante
+            </button>
+
+        </nav>
+    </header>
 </body>
+
 </html>
