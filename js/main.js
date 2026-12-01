@@ -64,6 +64,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </div>
+            <div class= 'px-4 pb-4 pt-3 border-t border-stone-100 felx items-center justify-betwen'>
+                <div>
+                    <p class='text-lg font-bold text-emerald-800'>${plant.price} Dh </p>
+                    <p class='text-xs ${isCritical ? 'text-red-600 font-semibold' : 'text-ston-500'}'>
+                    Stock: ${plant.quantity} unites
+                    </p>
+                </div>
+                <div class='flex items-center gap-2 pt-1.5 justify-between'>
+                    <button type='button' data-edit='${plant.id}' class='px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-sonte-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
+                    <button type='button' data-delete=''${plant.id} class='px-3 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
+                </div>
+            </div>
             `;
             plantsGrid.appendChild(card)
         }
