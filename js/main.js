@@ -3,7 +3,7 @@ import { loadPlants } from './api.js'
 let currentPage = 1;
 let itemsPerPage = 8;
 let totalPages = 1;
-
+let filtered = [];
 document.addEventListener('DOMContentLoaded', () => {
 
     const addPlantBtn = document.getElementById('addPlant')
@@ -32,12 +32,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const kpiTotalValue = document.getElementById('kpiTotalValue');
     async function init() {
         plantsList = await loadPlants();
-        renderPlants(plantsList)
+        filtered = plantsList
+        renderPlants(filtered)
         renderKpi()
-        console.log(plantsList);
+        console.log(filtered);
     }
 
-    function renderKpi()    {
+    function renderKpi() {
         kpiTotalSpecies.textContent = plantsList.length;
         kpiTotalStock.textContent = plantsList.reduce(function (acc, plant) {
             return acc + Number(plant.quantity)
@@ -45,12 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const TotalValue = plantsList.reduce(function (acc, plant) {
             return acc + Number(plant.price) * Number(plant.quantity)
         }, 0);
-        kpiTotalValue.textContent = TotalValue.toFixed(2)+ " Dh"
+        kpiTotalValue.textContent = TotalValue.toFixed(2) + " Dh"
     }
 
     const plantsGrid = document.getElementById('plantsGrid');
     const emptyState = document.getElementById('emptyState');
+    const pageCounter = document.getElementById('page-info');
     function renderPlants(plants) {
+
         plantsGrid.innerHTML = '';
 
         if (plants.length === 0) {
@@ -62,9 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPages = Math.ceil(plants.length / itemsPerPage) || 1;
         const start = (currentPage - 1) * itemsPerPage;
         const pageItems = plants.slice(start, start + itemsPerPage)
+        pageCounter.textContent = "Page " + currentPage + " Sur " + totalPages;
         for (let i = 0; i < pageItems.length; i++) {
             const plant = pageItems[i];
-            const isCritical = plant.quantity <=5;
+            const isCritical = plant.quantity <= 5;
 
             const card = document.createElement('article');
             card.className = 'bg-white border border-stone-200 rounded-md overflow-hidden shadow-xs flex flex-col justify-between';
@@ -73,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class='relative h-48 bg-stone-100'>
                     <img src='${plant.image}' alt='${plant.name}' class='w-full h-full object-cover'>
                     <span class='absolute top-3 left-3 px-2.5 rounded-full text-xs font-medium bg-white/90 text-stone-700'>${plant.category}</span>
-                    ${isCritical ? `<span class='absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-600 text-white'>Stock critique</span>`: ""}
+                    ${isCritical ? `<span class='absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-600 text-white'>Stock critique</span>` : ""}
                 </div>
                 <div class='p-4'>
                     <h3 class='text-lg font-serif font-bold text-stone-800'>${plant.name}</h3>
@@ -103,5 +107,55 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     init()
 
+    const nextBtn = document.getElementById('btn-next');
+    const prevBtn = document.getElementById('btn-prev');
 
+    nextBtn.addEventListener('click', (e) => {
+        if (currentPage !== totalPages) {
+            currentPage += 1;
+            prevBtn.disabled = false;
+            // init()
+        }
+
+        if (currentPage === totalPages) {
+            nextBtn.disabled = true;
+        }
+        renderPlants(filtered)
+    })
+    prevBtn.addEventListener('click', () => {
+        if (currentPage !== 1) {
+            currentPage -= 1;
+            nextBtn.disabled = false;
+            // init();
+        }
+        // if (currentPage !== totalPages) {
+        //     currentPage += 1;
+        //     prevBtn.disabled = false;
+        //     init()
+        // }
+        renderPlants(filtered)
+    })
+    if (currentPage === 1) {
+        prevBtn.disabled = true;
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const filterInput = document.getElementById('filter');
+    function handlePlants(e) {
+        const search = searchInput.value.toLowerCase().trim();
+        const filter = filterInput.value;
+
+        filtered = plantsList.filter((plant) => {
+            const matchPlant = plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search);
+
+            const matchFilter = filter === '1' || plant.category ===filter;
+
+            return matchPlant&&matchFilter
+        })
+        // init()
+        renderPlants(filtered)
+    }
+
+    searchInput.addEventListener('input', handlePlants)
+    filterInput.addEventListener('change', handlePlants)
 })
