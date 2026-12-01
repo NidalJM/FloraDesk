@@ -29,9 +29,11 @@
 
         </nav>
     </header>
+
     <main class="max-w-7xl mx-auto px-6 sm:px-10 py-8 space-y-8">
 
-        <section aria-label="Indicateurs cles de performance" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <section aria-label="Indicateurs cles de performance"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <article class="bg-white border border-stone-200 rounded-2xl p-5 shadow-xs">
                 <p class="text-sm font-medium text-stone-500">Variétés en catalogue</p>
                 <p id="kpiTotalSpecies" class="mt-2 text-3xl font-bold text-stone-800">0</p>
@@ -48,7 +50,41 @@
                 <p class="mt-1 text-xs text-emerald-700 font-medium">Estimation globale</p>
             </article>
         </section>
+        <div class="">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white rounded-xl p-3 border-1 border-stone-200">
+                <div class="flex justify-between flex-col sm:flex-row items-center gap-3 w-full">
+                    <input type="text" id="searchInput" placeholder="Recherche..."
+                        class="w-full sm:w-auto bg-white-600 rounded-xl p-3 placeholder:text-stone-500 placeholder:font-bold border-1 focus:border-4 border-stone-500 text-white transition-all">
+                    <div class="flex items-center gap-2">
+                        <label for="filter" class="text-black font-bold whitespace-nowrap">Filtrer par :</label>
+                        <select name="filter" id="filter"
+                            class="bg-white rounded-xl p-3 border-1 focus:border-4 border-stone-500 text-stone-500 font-bold transition-all">
+                            <option value="1">Tous</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'interieur">Plante d'interieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="filter" class="text-black font-bold whitespace-nowrap">Sorte par :</label>
+                        <select name="sort" id="sort"
+                            class="bg-white rounded-xl p-3 border-1 focus:border-4 border-stone-500 text-stone-500 font-bold transition-all">
+                            <option value="default">Trier par defaut</option>
+                            <option value="name-asc">Nom (A-Z)</option>
+                            <option value="name-desc">Nom (Z-A)</option>
+                            <option value="price-asc">Prix (Croissant)</option>
+                            <option value="price-desc">Prix (Decroissant)</option>
+                            <option value="stock-asc">Stock (Croissant)</option>
+                            <option value="stock-desc">Stock (Decroissant)</option>
+                        </select>
+                    </div>
+                </div>
 
+
+            </div>
+        </div>
         <section aria-label="Inventaire des plantes">
             <div id="plantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
@@ -135,6 +171,13 @@
                 </form>
             </div>
         </div>
+                        <div class="flex items-center gap-2 justify-center">
+                    <button id="btn-prev" type="button"
+                        class="px-3 py-3 rounded-lg bg-white text-black border-1 border-stone-500 hover:bg-stone-300 transition-all text-sm font-poppins font-medium">Prev</button>
+                    <span id="page-info" class="text-sm text-stone-500 font-bold px-2 whitespace-nowrap">Page # sur #</span>
+                    <button id="btn-next" type="button"
+                        class="px-3 py-3 rounded-lg bg-white text-black border-1 border-stone-500 hover:bg-stone-300 transition-all text-sm font-poppins font-medium">Next</button>
+                </div>
     </main>
 </body>
 
