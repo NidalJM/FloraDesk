@@ -141,21 +141,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const searchInput = document.getElementById('searchInput');
     const filterInput = document.getElementById('filter');
+    const sortInput = document.getElementById('sort')
     function handlePlants(e) {
         const search = searchInput.value.toLowerCase().trim();
         const filter = filterInput.value;
-
+        const sortBy = sortInput.value;
         filtered = plantsList.filter((plant) => {
             const matchPlant = plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search);
 
             const matchFilter = filter === '1' || plant.category ===filter;
 
             return matchPlant&&matchFilter
-        })
+        });
+
+        if (sortBy === 'name-asc') {
+            filtered.sort((a,b) => a.name.localeCompare(b.name));
+        } else if (sortBy === 'name-desc') {
+            filtered.sort((a,b) => b.name.localeCompare(a.name));
+        } else if (sortBy === 'price-asc') {
+            filtered.sort((a,b) => Number(a.price) - Number(b.price));
+        } else if (sortBy === 'price-desc') {
+            filtered.sort((a,b) => Number(b.price) - Number(a.price));
+        } else if (sortBy === 'stock-asc') {
+            filtered.sort((a,b) => Number(a.quantity) - Number(b.quantity));
+        } else if (sortBy === 'stock-desc') {
+            filtered.sort ((a,b) => Number(b.quantity) - Number(a.quantity))
+        }
         // init()
         renderPlants(filtered)
     }
 
     searchInput.addEventListener('input', handlePlants)
     filterInput.addEventListener('change', handlePlants)
+    sortInput.addEventListener('change' , handlePlants)
 })
