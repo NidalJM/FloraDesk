@@ -1,5 +1,9 @@
 import { loadPlants } from './api.js'
 
+let currentPage = 1;
+let itemsPerPage = 8;
+let totalPages = 1;
+
 document.addEventListener('DOMContentLoaded', () => {
 
     const addPlantBtn = document.getElementById('addPlant')
@@ -23,12 +27,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     let plantsList = []
+    const kpiTotalSpecies = document.getElementById('kpiTotalSpecies');
+    const kpiTotalStock = document.getElementById('kpiTotalStock');
+    const kpiTotalValue = document.getElementById('kpiTotalValue');
     async function init() {
         plantsList = await loadPlants();
         renderPlants(plantsList)
+        renderKpi()
         console.log(plantsList);
     }
 
+    function renderKpi()    {
+        kpiTotalSpecies.textContent = plantsList.length;
+        kpiTotalStock.textContent = plantsList.reduce(function (acc, plant) {
+            return acc + Number(plant.quantity)
+        }, 0);
+        const TotalValue = plantsList.reduce(function (acc, plant) {
+            return acc + Number(plant.price) * Number(plant.quantity)
+        }, 0);
+        kpiTotalValue.textContent = TotalValue.toFixed(2)+ " Dh"
+    }
 
     const plantsGrid = document.getElementById('plantsGrid');
     const emptyState = document.getElementById('emptyState');
@@ -41,8 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         emptyState.classList.add('hidden');
 
-        for (let i = 0; i < plants.length; i++) {
-            const plant = plants[i];
+        totalPages = Math.ceil(plants.length / itemsPerPage) || 1;
+        const start = (currentPage - 1) * itemsPerPage;
+        const pageItems = plants.slice(start, start + itemsPerPage)
+        for (let i = 0; i < pageItems.length; i++) {
+            const plant = pageItems[i];
             const isCritical = plant.quantity <=5;
 
             const card = document.createElement('article');
@@ -81,4 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     init()
+
+
 })
