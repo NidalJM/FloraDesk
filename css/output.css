@@ -57,6 +57,8 @@
     --text-xs--line-height: calc(1 / 0.75);
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
     --text-xl: 1.25rem;
@@ -305,6 +307,12 @@
   .max-w-7xl {
     max-width: var(--container-7xl);
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
   .border-collapse {
     border-collapse: collapse;
   }
@@ -360,6 +368,11 @@
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .overflow-hidden {
     overflow: hidden;
@@ -605,6 +618,10 @@
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
@@ -707,9 +724,6 @@
   .placeholder\:text-stone-500::placeholder {
     color: var(--color-stone-500);
   }
-  .placeholder\:text-white::placeholder {
-    color: var(--color-white);
-  }
   @media (hover: hover) {
     .hover\:bg-emerald-700:hover {
       background-color: var(--color-emerald-700);
@@ -720,9 +734,6 @@
     .hover\:bg-red-50:hover {
       background-color: var(--color-red-50);
     }
-    .hover\:bg-red-500:hover {
-      background-color: var(--color-red-500);
-    }
     .hover\:bg-red-700:hover {
       background-color: var(--color-red-700);
     }
@@ -731,9 +742,6 @@
     }
     .hover\:bg-stone-300:hover {
       background-color: var(--color-stone-300);
-    }
-    .hover\:bg-stone-500:hover {
-      background-color: var(--color-stone-500);
     }
     .hover\:px-5:hover {
       padding-inline: calc(var(--spacing) * 5);
@@ -762,9 +770,6 @@
     .sm\:col-span-2 {
       grid-column: span 2 / span 2;
     }
-    .sm\:m-12 {
-      margin: calc(var(--spacing) * 12);
-    }
     .sm\:w-auto {
       width: auto;
     }
@@ -783,12 +788,6 @@
     }
   }
   @media (width >= 48rem) {
-    .md\:w-auto {
-      width: auto;
-    }
-    .md\:w-full {
-      width: 100%;
-    }
     .md\:flex-row {
       flex-direction: row;
     }

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const addPlantBtn = document.getElementById('addPlant')
     const formModal = document.getElementById('plantModal')
+    const modifyModal = document.getElementById('modifyModal')
 
     function openModal() {
         formModal.classList.remove('hidden');
@@ -18,11 +19,23 @@ document.addEventListener('DOMContentLoaded', () => {
         formModal.classList.add('hidden');
         formModal.reset();
     }
+    function openModifyModal() {
+        modifyModal.classList.remove('hidden');
+        modifyModal.classList.add('flex');
+    }
+    function closeModifyModal() {
+        modifyModal.classList.remove('flex');
+        modifyModal.classList.add('hidden');
+        modifyModal.reset();
+    }
 
     document.addEventListener('click', function (event) {
         if (event.target.closest("#addPlant")) openModal();
-        if (event.target.closest("#closeModal") || event.target.closest("cancelBtn")) closeModal();
+        if (event.target.closest("#modifyPlantBtn")) openModifyModal();
+        if (event.target.closest("#closeModal") || event.target.closest("#cancelBtn")) closeModal();
+        if (event.target.closest("#closeModifyModal") || event.target.closest("#cancelModifyBtn")) closeModifyModal();
         if (event.target === formModal) closeModal()
+        if (event.target === modifyModal) closeModifyModal()
     })
 
 
@@ -93,8 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </p>
                 </div>
                 <div class='flex items-center gap-2 pt-1.5 justify-between'>
-                    <button type='button' data-edit='${plant.id}' class='px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-sonte-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
-                    <button type='button' data-delete=''${plant.id} class='px-3 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
+                    <button type='button' id='modifyPlantBtn' data-edit='${plant.id}' class='px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-sonte-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
+                    <button type='button' id='deletePlantBtn' data-delete=''${plant.id} class='px-3 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
                 </div>
             </div>
             `;
