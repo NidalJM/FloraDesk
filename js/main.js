@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const addPlantBtn = document.getElementById('addPlant')
     const formModal = document.getElementById('plantModal')
+    const modifyModal = document.getElementById('modifyModal')
     const plantForm = document.getElementById('plantForm');
 
     const nextBtn = document.getElementById('btn-next');
@@ -22,11 +23,23 @@ document.addEventListener('DOMContentLoaded', () => {
         formModal.classList.add('hidden');
         plantForm.reset();
     }
+    function openModifyModal() {
+        modifyModal.classList.remove('hidden');
+        modifyModal.classList.add('flex');
+    }
+    function closeModifyModal() {
+        modifyModal.classList.remove('flex');
+        modifyModal.classList.add('hidden');
+        modifyModal.reset();
+    }
 
     document.addEventListener('click', function (event) {
         if (event.target.closest("#addPlant")) openModal();
+        if (event.target.closest("#modifyPlantBtn")) openModifyModal();
         if (event.target.closest("#closeModal") || event.target.closest("#cancelBtn")) closeModal();
+        if (event.target.closest("#closeModifyModal") || event.target.closest("#cancelModifyBtn")) closeModifyModal();
         if (event.target === formModal) closeModal()
+        if (event.target === modifyModal) closeModifyModal()
     })
 
 
