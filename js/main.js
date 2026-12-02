@@ -8,6 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const addPlantBtn = document.getElementById('addPlant')
     const formModal = document.getElementById('plantModal')
+    const plantForm = document.getElementById('plantForm');
+
+    const nextBtn = document.getElementById('btn-next');
+    const prevBtn = document.getElementById('btn-prev');
 
     function openModal() {
         formModal.classList.remove('hidden');
@@ -16,12 +20,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModal() {
         formModal.classList.remove('flex');
         formModal.classList.add('hidden');
-        formModal.reset();
+        plantForm.reset();
     }
 
     document.addEventListener('click', function (event) {
         if (event.target.closest("#addPlant")) openModal();
-        if (event.target.closest("#closeModal") || event.target.closest("cancelBtn")) closeModal();
+        if (event.target.closest("#closeModal") || event.target.closest("#cancelBtn")) closeModal();
         if (event.target === formModal) closeModal()
     })
 
@@ -58,6 +62,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (plants.length === 0) {
             emptyState.classList.remove('hidden');
+            totalPages = 1;
+            currentPage = 1;
+            pageCounter.textContent = 'Page 0 Sur 0';
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
             return;
         }
         emptyState.classList.add('hidden');
@@ -74,14 +83,14 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'bg-white border border-stone-200 rounded-md overflow-hidden shadow-xs flex flex-col justify-between';
             card.innerHTML = `
             <div>
-                <div class='relative h-48 bg-stone-100'>
+                <div class='relative h-48 bg-stone-100 w-full overflow-hidden'>
                     <img src='${plant.image}' alt='${plant.name}' class='w-full h-full object-cover'>
                     <span class='absolute top-3 left-3 px-2.5 rounded-full text-xs font-medium bg-white/90 text-stone-700'>${plant.category}</span>
                     ${isCritical ? `<span class='absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-600 text-white'>Stock critique</span>` : ""}
                 </div>
                 <div class='p-4'>
-                    <h3 class='text-lg font-serif font-bold text-stone-800'>${plant.name}</h3>
-                    <p class='text-xs text-stone-500'>${plant.scientificName}</p>
+                    <h3 class='text-lg font-serif font-bold text-stone-800 truncate'>${plant.name}</h3>
+                    <p class='text-xs text-stone-500 truncate'>${plant.scientificName}</p>
 
                     <div class='mt-3 flex flex-wrap gap-2 text-xs text-stone-600 justify-between'>
                         <span class='px-2 py-1 rounded-md bg-stone-100'> ☀️${plant.exposition}</span>
@@ -89,16 +98,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
             </div>
-            <div class= 'px-4 pb-4 pt-3 border-t border-stone-100 felx items-center justify-betwen'>
-                <div>
-                    <p class='text-lg font-bold text-emerald-800'>${plant.price} Dh </p>
-                    <p class='text-xs ${isCritical ? 'text-red-600 font-semibold' : 'text-ston-500'}'>
+            <div class= 'px-3 pb-4 pt-3 border-t border-stone-100 flex items-center justify-between gap-2'>
+                <div class='shrink-0'>
+                    <p class='text-base font-bold text-emerald-800 whitespace-nowrap'>${plant.price} Dh </p>
+                    <p class='text-xs whitespace-nowrap ${isCritical ? 'text-red-600 font-semibold' : 'text-stone-500'}'>
                     Stock: ${plant.quantity} unites
                     </p>
                 </div>
-                <div class='flex items-center gap-2 pt-1.5 justify-between'>
-                    <button type='button' data-edit='${plant.id}' class='px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-sonte-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
-                    <button type='button' data-delete=''${plant.id} class='px-3 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
+                <div class='flex items-center gap-1.5'>
+                    <button type='button' data-edit='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
+                    <button type='button' data-delete='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
                 </div>
             </div>
             `;
@@ -106,9 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     init()
-
-    const nextBtn = document.getElementById('btn-next');
-    const prevBtn = document.getElementById('btn-prev');
 
     nextBtn.addEventListener('click', (e) => {
         if (currentPage !== totalPages) {
@@ -168,7 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
             filtered.sort ((a,b) => Number(b.quantity) - Number(a.quantity))
         }
         // init()
-        renderPlants(filtered)
+        currentPage = 1;
+        renderPlants(filtered);
+        prevBtn.disabled = true;
+        nextBtn.disabled = totalPages<=1;
     }
 
     searchInput.addEventListener('input', handlePlants)
