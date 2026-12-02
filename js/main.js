@@ -119,8 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </p>
                 </div>
                 <div class='flex items-center gap-1.5'>
-                    <button type='button' data-edit='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
-                    <button type='button' data-delete='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
+                    <button type='button' id='modifyPlantBtn' data-edit='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
+                    <button type='button' id='deletePlantBtn' data-delete='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
                 </div>
             </div>
             `;
