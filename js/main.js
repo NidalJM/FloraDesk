@@ -1,10 +1,18 @@
-import { loadPlants } from './api.js'
-
+import { loadPlants, fetchWeatherByCity } from './api.js'
 let currentPage = 1;
 let itemsPerPage = 8;
 let totalPages = 1;
 let filtered = [];
 document.addEventListener('DOMContentLoaded', () => {
+
+    const weatherForm = document.getElementById('weatherForm');
+    const cityInput = document.getElementById('cityInput');
+    const weatherLoader = document.getElementById('weatherLoader');
+    const weatherError = document.getElementById('weatherError');
+    const weatherContent = document.getElementById('weatherContent');
+    const weatherTemp = document.getElementById('weatherTemp');
+    const weatherDetails = document.getElementById('weatherDetails');
+    const weatherAdvice = document.getElementById('weatherAdvice');
 
     const addPlantBtn = document.getElementById('addPlant')
     const formModal = document.getElementById('plantModal')
@@ -13,6 +21,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nextBtn = document.getElementById('btn-next');
     const prevBtn = document.getElementById('btn-prev');
+
+    function getGardeningAdvice({ temp, wind, precipitation, rainProb }) {
+        if (temp <= 2) {
+            return { text: 'Risque de gel: proteger les plantes fragiles.', urgent: true }
+        }
+        if (temp >= 35) {
+            return { text: "Forte chaleur: surveiller l'hydratation", urgent: true };
+        }
+        if (wind >= 40) {
+            return { text: 'Vent fort: tuteurer les jeunes plants.', urgent: true };
+        }
+        if (rainProb >= 60 || precipitation > 0) {
+            return { text: "risque de pluie: reduire l'arrosage exterieur.", urgent: false }
+        }
+        return { text: 'Conditions normales: arrosage habituel.', urgent: false }
+    }
+
+    async function updateWeather(city) {
+        const cityValue = city.trim();
+        if (!cityValue) return;
+
+        weatherLoader.classList.remove('hidden');
+        weatherError.classList.add('hidden');
+        weatherContent.classList.add('hidden');
+
+        try {
+            const data = await fetchWeatherByCity(cityValue);
+            const advice = getGardeningAdvice(data);
+
+            weatherTemp.textContent = `${Math.round(data.temp)} °C`;
+            weatherDetails.textContent = `Vent: ${data.wind} km/h | Pluie: ${data.rainProb}`
+            weatherAdvice.textContent = advice.text;
+            weatherAdvice.title = advice.text;
+            weatherAdvice.className = `mt-1.5 text-xs font-medium truncate ${advice.urgent ? 'text-amber-600' : 'text-emerald-700'}`;
+
+            weatherContent.classList.remove('hidden');
+        } catch (error) {
+            weatherError.textContent = error.message === 'Failed to fetch' ? 'Erreur reseau' : error.message;
+            weatherError.classList.remove('hidden');
+        } finally {
+            weatherLoader.classList.add('hidden')
+        }
+    }
+
+    weatherForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        updateWeather(cityInput.value);
+    });
+
+    updateWeather(cityInput.value);
 
     function openModal() {
         formModal.classList.remove('hidden');
@@ -168,32 +226,32 @@ document.addEventListener('DOMContentLoaded', () => {
         filtered = plantsList.filter((plant) => {
             const matchPlant = plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search);
 
-            const matchFilter = filter === '1' || plant.category ===filter;
+            const matchFilter = filter === '1' || plant.category === filter;
 
-            return matchPlant&&matchFilter
+            return matchPlant && matchFilter
         });
 
         if (sortBy === 'name-asc') {
-            filtered.sort((a,b) => a.name.localeCompare(b.name));
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
         } else if (sortBy === 'name-desc') {
-            filtered.sort((a,b) => b.name.localeCompare(a.name));
+            filtered.sort((a, b) => b.name.localeCompare(a.name));
         } else if (sortBy === 'price-asc') {
-            filtered.sort((a,b) => Number(a.price) - Number(b.price));
+            filtered.sort((a, b) => Number(a.price) - Number(b.price));
         } else if (sortBy === 'price-desc') {
-            filtered.sort((a,b) => Number(b.price) - Number(a.price));
+            filtered.sort((a, b) => Number(b.price) - Number(a.price));
         } else if (sortBy === 'stock-asc') {
-            filtered.sort((a,b) => Number(a.quantity) - Number(b.quantity));
+            filtered.sort((a, b) => Number(a.quantity) - Number(b.quantity));
         } else if (sortBy === 'stock-desc') {
-            filtered.sort ((a,b) => Number(b.quantity) - Number(a.quantity))
+            filtered.sort((a, b) => Number(b.quantity) - Number(a.quantity))
         }
         // init()
         currentPage = 1;
         renderPlants(filtered);
         prevBtn.disabled = true;
-        nextBtn.disabled = totalPages<=1;
+        nextBtn.disabled = totalPages <= 1;
     }
 
     searchInput.addEventListener('input', handlePlants)
     filterInput.addEventListener('change', handlePlants)
-    sortInput.addEventListener('change' , handlePlants)
+    sortInput.addEventListener('change', handlePlants)
 })
