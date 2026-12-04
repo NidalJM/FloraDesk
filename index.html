@@ -55,8 +55,10 @@
                     <p class="text-sm font-medium text-stone-500">Meteo Pepiniere</p>
                     <form id="weatherForm" class="flex items-center gap-1">
                         <label for="cityInput" class="sr-only">Ville</label>
-                        <input type="text" id="cityInput" value="Safi" placeholder="Ville..." class="w-24 px-2 py-1 text-xs border border-stone-300 rounded-lg text-stone-800 focus:outline-none focus:border-emerald-700">
-                        <button type="submit" aria-label="Rechercher la meteo" class="px-2 py-1 text-xs font-medium bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg cursor-pointer">Ok</button>
+                        <input type="text" id="cityInput" value="Safi" placeholder="Ville..."
+                            class="w-24 px-2 py-1 text-xs border border-stone-300 rounded-lg text-stone-800 focus:outline-none focus:border-emerald-700">
+                        <button type="submit" aria-label="Rechercher la meteo"
+                            class="px-2 py-1 text-xs font-medium bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg cursor-pointer">Ok</button>
                     </form>
                 </div>
                 <p id="weatherLoader" class="hidden mt-3 text-xs font-semibold text-red-600">Chargement meteo...</p>
@@ -66,45 +68,50 @@
                         <p id="weatherTemp" class="text-3xl font-bold text-stone-800">--C</p>
                         <p id="weatherDetails" class="text-xs text-stone-500 text-right">Vent: -- km/h | Pluie: --%</p>
                     </div>
-                    <p id="weatherAdvice" class="mt-1.5 text-xs text-emerald-700 font-medium truncate" title="">Chargement des conditions...</p>
+                    <p id="weatherAdvice" class="mt-1.5 text-xs text-emerald-700 font-medium truncate" title="">
+                        Chargement des conditions...</p>
                 </div>
             </article>
 
         </section>
         <div class="">
-            <div
-                class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white rounded-xl p-3 border-1 border-stone-200">
-                <div class="flex justify-between flex-col sm:flex-row items-center gap-3 w-full">
+            <div>
+                <div
+                    class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white rounded-xl p-3 border border-stone-200">
                     <input type="text" id="searchInput" placeholder="Recherche..."
-                        class="w-full sm:w-auto bg-white-600 rounded-xl p-3 placeholder:text-stone-500 placeholder:font-bold border-1 focus:border-4 border-stone-500 text-black transition-all">
-                    <div class="flex items-center gap-2">
-                        <label for="filter" class="text-black font-bold whitespace-nowrap">Filtrer par :</label>
-                        <select name="filter" id="filter"
-                            class="bg-white rounded-xl p-3 border-1 focus:border-4 border-stone-500 text-stone-500 font-bold transition-all">
-                            <option value="1">Tous</option>
-                            <option value="Aromatique">Aromatique</option>
-                            <option value="Plante d'intérieur">Plante d'interieur</option>
-                            <option value="Arbre fruitier">Arbre fruitier</option>
-                            <option value="Succulente">Succulente</option>
-                            <option value="Plante ornementale">Plante ornementale</option>
-                        </select>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <label for="filter" class="text-black font-bold whitespace-nowrap">Sorte par :</label>
-                        <select name="sort" id="sort"
-                            class="bg-white rounded-xl p-3 border-1 focus:border-4 border-stone-500 text-stone-500 font-bold transition-all">
-                            <option value="default">Trier par defaut</option>
-                            <option value="name-asc">Nom (A-Z)</option>
-                            <option value="name-desc">Nom (Z-A)</option>
-                            <option value="price-asc">Prix (Croissant)</option>
-                            <option value="price-desc">Prix (Decroissant)</option>
-                            <option value="stock-asc">Stock (Croissant)</option>
-                            <option value="stock-desc">Stock (Decroissant)</option>
-                        </select>
+                        class="w-full lg:flex-1 min-w-0 bg-white rounded-xl p-3 placeholder:text-stone-500 placeholder:font-bold border focus:border-2 border-stone-500 text-black transition-all">
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                        <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
+                            <label for="filter" class="text-black font-bold whitespace-nowrap shrink-0">Filtrer par
+                                :</label>
+                            <select name="filter" id="filter"
+                                class="w-full sm:w-auto min-w-0 flex-1 bg-white rounded-xl p-3 border focus:border-2 border-stone-500 text-stone-500 font-bold transition-all">
+                                <option value="1">Tous</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'interieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-1 sm:flex-initial min-w-0">
+                            <label for="sort" class="text-black font-bold whitespace-nowrap shrink-0">Sorte par
+                                :</label>
+                            <select name="sort" id="sort"
+                                class="w-full sm:w-auto min-w-0 flex-1 bg-white rounded-xl p-3 border focus:border-2 border-stone-500 text-stone-500 font-bold transition-all">
+                                <option value="default">Trier par defaut</option>
+                                <option value="name-asc">Nom (A-Z)</option>
+                                <option value="name-desc">Nom (Z-A)</option>
+                                <option value="price-asc">Prix (Croissant)</option>
+                                <option value="price-desc">Prix (Decroissant)</option>
+                                <option value="stock-asc">Stock (Croissant)</option>
+                                <option value="stock-desc">Stock (Decroissant)</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
-
-
             </div>
         </div>
         <section aria-label="Inventaire des plantes">
@@ -117,8 +124,8 @@
             </div>
         </section>
 
-    
-</main>
+
+    </main>
 
     <div id="plantModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-stone-900/60 p-4">
         <div class="w-full max-w-2xl rounded-2xl bg-white p-6">
@@ -132,13 +139,14 @@
                     <label for="plant">Nom de la plante: </label>
                     <input type="text" id="plant" placeholder="Ex: Menthe Verte"
                         class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
-                        <p id="err-plant" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-plant" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="plantScientifique">Nom Scientifique: </label>
                     <input type="text" id="plantScientifique" placeholder="Ex: Mentha spicata"
                         class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
-                        <p id="err-plantScientifique" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-plantScientifique" aria-live="polite" class="hidden text-xs font-medium text-red-600">
+                    </p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="plantCategorie">Categorie: </label>
@@ -173,19 +181,19 @@
                     <label for="quantite">Quantite</label>
                     <input type="number" id="quantite" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="Ex: 7">
-                        <p id="err-quantite" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-quantite" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="price">Prix unitaire:</label>
                     <input type="number" id="price" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="Ex: 15 Dh">
-                        <p id="err-price" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-price" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="imgUrl">URL de l'image</label>
                     <input type="url" id="imgUrl" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="https://...">
-                        <p id="err-imgUrl" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-imgUrl" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="sm:col-span-2 flex items-center justify-end gap-3 border-t border-stone-200 pt-4 mt-2">
                     <div>
@@ -214,13 +222,14 @@
                     <label for="modifyPlant">Nom de la plante: </label>
                     <input type="text" id="modifyPlant" placeholder="Ex: Menthe Verte"
                         class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
-                        <p id="err-modifyPlant" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-modifyPlant" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyPlantScientifique">Nom Scientifique: </label>
                     <input type="text" id="modifyPlantScientifique" placeholder="Ex: Mentha spicata"
                         class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
-                        <p id="err-modifyPlantScientifique" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-modifyPlantScientifique" aria-live="polite"
+                        class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyPlantCategorie">Categorie: </label>
@@ -236,7 +245,8 @@
 
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyExposition">Exposition: </label>
-                    <select name="categorie" id="modifyExposition" class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
+                    <select name="categorie" id="modifyExposition"
+                        class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
                         <option value="Plein soleil">Plein soleil</option>
                         <option value="Mi-ombre">Mi-ombre</option>
                         <option value="Lumière indirecte">Lumière indirecte</option>
@@ -245,7 +255,8 @@
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyArrosage">Arrosage: </label>
-                    <select name="categorie" id="modifyArrosage" class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
+                    <select name="categorie" id="modifyArrosage"
+                        class="px-3.5 py-2.5 border border-gray-400 rounded-lg">
                         <option value="Faible">Faible</option>
                         <option value="Modéré">Modéré</option>
                         <option value="Fréquent">Fréquent</option>
@@ -255,19 +266,19 @@
                     <label for="modifyQuantite">Quantite</label>
                     <input type="number" id="modifyQuantite" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="Ex: 7">
-                        <p id="err-modifyQuantite" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-modifyQuantite" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyPrice">Prix unitaire:</label>
                     <input type="number" id="modifyPrice" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="Ex: 15 Dh">
-                        <p id="err-modifyPrice" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-modifyPrice" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <label for="modifyImgUrl">URL de l'image</label>
                     <input type="url" id="modifyImgUrl" class="px-3.5 py-2.5 border border-gray-400 rounded-lg"
                         placeholder="https://...">
-                        <p id="err-modifyImgUrl" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
+                    <p id="err-modifyImgUrl" aria-live="polite" class="hidden text-xs font-medium text-red-600"></p>
                 </div>
                 <div class="sm:col-span-2 flex items-center justify-end gap-3 border-t border-stone-200 pt-4 mt-2">
                     <div>
@@ -289,7 +300,7 @@
         <button id="btn-next" type="button"
             class="px-3 py-3 rounded-lg bg-white text-black border-1 border-stone-500 hover:bg-stone-300 transition-all text-sm font-poppins font-medium">Next</button>
     </div>
-    
+
 </body>
 
 </html>
