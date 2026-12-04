@@ -2,8 +2,19 @@
 
 **FloraDesk** est une application web moderne conçue pour simplifier la gestion quotidienne de l'inventaire d'une pépinière : suivi des stocks, valorisation du catalogue, opérations CRUD complètes avec validation par expressions régulières (Regex), et suivi météorologique en temps réel pour l'aide à la décision.
 
-🔗 **Démo en ligne :** [floradesk-three.vercel.app](https://floradesk-three.vercel.app/)
+🔗 **Démo en ligne :** [Vercel](https://floradesk-three.vercel.app/)
+🔗 **Planification Jira :** [Jira](https://nidalbary.atlassian.net/jira/software/projects/FLOR/boards/37?filter=&groupBy=none&atlOrigin=eyJpIjoiZGFkNWY4NWFiZDdlNGNmMGJhMzZjZjI4MDYwMmJlMTQiLCJwIjoiaiJ9)
 
+## Aperçu de l'application
+
+### Tableau de bord & Catalogue
+![Tableau de bord FloraDesk](./assets/img1.png)
+
+### Formulaire & Validation
+![Modale d'ajout et de modification](./assets/img3.png)
+
+### Version Mobile
+![Vue responsive mobile](./assets/img2.png)
 ---
 
 ## ✨ Fonctionnalités principales
@@ -55,6 +66,23 @@ FloraDesk/
 ├── package.json
 └── README.md
 ```
+---
+
+## 🚀 Installation et lancement en local
+
+1. **Cloner le dépôt :**
+   ```bash
+   git clone https://github.com/NidalJM/FloraDesk.git
+   cd FloraDesk
+   ```
+
+2. **Installer les dépendances (pour compiler Tailwind CSS si besoin) :**
+   ```bash
+   npm install
+   ```
+
+3. **Lancer le projet :**
+   Ouvrez `index.html` via un serveur local (ex. extension **Live Server** sur VS Code) afin de permettre le chargement des modules ES6 et du fichier `plants.json`.
 
 ---
 
