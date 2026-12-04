@@ -77,20 +77,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function openModal() {
         formModal.classList.remove('hidden');
         formModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden')
     }
     function closeModal() {
         formModal.classList.remove('flex');
         formModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden')
         plantForm.reset();
         clearFormErrors('')
     }
     function openModifyModal() {
         modifyModal.classList.remove('hidden');
         modifyModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden')
     }
     function closeModifyModal() {
         modifyModal.classList.remove('flex');
         modifyModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden')
         modifyPlantForm.reset();
         clearFormErrors('modify');
         editingPlantId = null;
