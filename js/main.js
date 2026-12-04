@@ -3,6 +3,7 @@ let currentPage = 1;
 let itemsPerPage = 8;
 let totalPages = 1;
 let filtered = [];
+let editingPlantId = null;
 document.addEventListener('DOMContentLoaded', () => {
 
     const weatherForm = document.getElementById('weatherForm');
@@ -17,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const addPlantBtn = document.getElementById('addPlant')
     const formModal = document.getElementById('plantModal')
     const modifyModal = document.getElementById('modifyModal')
+    const modifyPlantForm = document.getElementById('modifyPlantForm')
     const plantForm = document.getElementById('plantForm');
 
     const nextBtn = document.getElementById('btn-next');
@@ -51,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const advice = getGardeningAdvice(data);
 
             weatherTemp.textContent = `${Math.round(data.temp)} °C`;
-            weatherDetails.textContent = `Vent: ${data.wind} km/h | Pluie: ${data.rainProb}`
+            weatherDetails.textContent = `Vent: ${data.wind} km/h | Pluie: ${data.rainProb}%`
             weatherAdvice.textContent = advice.text;
             weatherAdvice.title = advice.text;
             weatherAdvice.className = `mt-1.5 text-xs font-medium truncate ${advice.urgent ? 'text-amber-600' : 'text-emerald-700'}`;
@@ -80,6 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formModal.classList.remove('flex');
         formModal.classList.add('hidden');
         plantForm.reset();
+        clearFormErrors('')
     }
     function openModifyModal() {
         modifyModal.classList.remove('hidden');
@@ -88,12 +91,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeModifyModal() {
         modifyModal.classList.remove('flex');
         modifyModal.classList.add('hidden');
-        modifyModal.reset();
+        modifyPlantForm.reset();
+        clearFormErrors('modify');
+        editingPlantId = null;
     }
 
     document.addEventListener('click', function (event) {
         if (event.target.closest("#addPlant")) openModal();
-        if (event.target.closest("#modifyPlantBtn")) openModifyModal();
+        const editBtn = event.target.closest('[data-edit]');
+        if (editBtn) startEditPlant(editBtn.dataset.edit);
+        const deleteBtn = event.target.closest('[data-delete]');
+        if (deleteBtn) deletePlant(deleteBtn.dataset.delete)
         if (event.target.closest("#closeModal") || event.target.closest("#cancelBtn")) closeModal();
         if (event.target.closest("#closeModifyModal") || event.target.closest("#cancelModifyBtn")) closeModifyModal();
         if (event.target === formModal) closeModal()
@@ -177,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     </p>
                 </div>
                 <div class='flex items-center gap-1.5'>
-                    <button type='button' id='modifyPlantBtn' data-edit='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
-                    <button type='button' id='deletePlantBtn' data-delete='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
+                    <button type='button'  data-edit='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer'>Modifier</button>
+                    <button type='button'  data-delete='${plant.id}' class='px-2 py-1.5 text-xs font-medium rounded-lg border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer'>Supprimer</button>
                 </div>
             </div>
             `;
@@ -254,4 +262,178 @@ document.addEventListener('DOMContentLoaded', () => {
     searchInput.addEventListener('input', handlePlants)
     filterInput.addEventListener('change', handlePlants)
     sortInput.addEventListener('change', handlePlants)
+
+    const DEFAULT_PLANT_IMAGE = 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=600&q=80'
+    const REGEX = {
+        name: /^[a-zA-ZÀ-ÿ0-9\s'-]{2,60}$/,
+        scientific: /^[a-zA-ZÀ-ÿ\s.-]{2,80}$/,
+        quantity: /^(0|[1-9]\d*)$/,
+        price: /^(?:[1-9]\d*|0?\.\d*[1-9]\d*|[1-9]\d*\.\d+)$/,
+        url: /^https?:\/\/.+\..+/i
+    };
+
+    function setFieldError(inputEl, errorEl, message) {
+        if (message) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+            inputEl.setAttribute('aria-invalid', 'true');
+            inputEl.classList.add('border-red-500');
+            inputEl.classList.remove('border-gray-400');
+            return false;
+        }
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+        inputEl.removeAttribute('aria-invalid');
+        inputEl.classList.remove('border-red-500');
+        inputEl.classList.add('border-gray-400');
+        return true;
+    }
+
+    function getFormField(prefix) {
+        const cap = (str) => prefix ? `${prefix}${str[0].toUpperCase()}${str.slice(1)}` : str;
+        return {
+            name: document.getElementById(cap('plant')),
+            scientific: document.getElementById(cap('plantScientifique')),
+            category: document.getElementById(cap('plantCategorie')),
+            exposition: document.getElementById(cap('exposition')),
+            watering: document.getElementById(cap('arrosage')),
+            quantity: document.getElementById(cap('quantite')),
+            price: document.getElementById(cap('price')),
+            image: document.getElementById(cap('imgUrl')),
+            errors: {
+                name: document.getElementById(`err-${cap('plant')}`),
+                scientific: document.getElementById(`err-${cap('plantScientifique')}`),
+                quantity: document.getElementById(`err-${cap('quantite')}`),
+                price: document.getElementById(`err-${cap('price')}`),
+                image: document.getElementById(`err-${cap('imgUrl')}`)
+            }
+        };
+    }
+
+    function validatePlantForm(prefix) {
+        const f = getFormField(prefix);
+        const nameVal = f.name.value.trim();
+        const sciVal = f.scientific.value.trim();
+        const qtyVal = f.quantity.value.trim();
+        const priceVal = f.price.value.trim();
+        const imgVal = f.image.value.trim();
+
+        const isNameValid = setFieldError(
+            f.name,
+            f.errors.name,
+            REGEX.name.test(nameVal) ? '' : 'Nom invalide (2 à 60 caractères alphanumériques).'
+        );
+        const isSciValid = setFieldError(
+            f.scientific,
+            f.errors.scientific,
+            REGEX.scientific.test(sciVal) ? '' : 'Nom scientifique invalide (2 à 80 lettres).'
+        );
+        const isQtyValid = setFieldError(
+            f.quantity,
+            f.errors.quantity,
+            REGEX.quantity.test(qtyVal) ? '' : 'La quantité doit être un entier positif ou nul (ex: 0, 8).'
+        );
+        const isPriceValid = setFieldError(
+            f.price,
+            f.errors.price,
+            REGEX.price.test(priceVal) ? '' : 'Le prix doit être strictement supérieur à 0 (ex: 15 ou 15.5).'
+        );
+        const isImgValid = setFieldError(
+            f.image,
+            f.errors.image,
+            imgVal === '' || REGEX.url.test(imgVal) ? '' : 'URL invalide (doit commencer par http:// ou https://).'
+        );
+
+        return isNameValid && isSciValid && isQtyValid && isPriceValid && isImgValid;
+    }
+
+    function clearFormErrors(prefix) {
+        const f = getFormField(prefix);
+        setFieldError(f.name, f.errors.name, '');
+        setFieldError(f.scientific, f.errors.scientific, '');
+        setFieldError(f.quantity, f.errors.quantity, '');
+        setFieldError(f.price, f.errors.price, '');
+        setFieldError(f.image, f.errors.image, '');
+    }
+
+    plantForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validatePlantForm('')) return;
+
+        const f = getFormField('');
+        const newPlant = {
+            id: crypto.randomUUID ? crypto.randomUUID() : `plt-${Date.now()}`,
+            name: f.name.value.trim(),
+            scientificName: f.scientific.value.trim(),
+            category: f.category.value,
+            exposition: f.exposition.value,
+            watering: f.watering.value,
+            quantity: Number(f.quantity.value.trim()),
+            price: Number(f.price.value.trim()),
+            image: f.image.value.trim() || DEFAULT_PLANT_IMAGE
+        }
+
+        plantsList.unshift(newPlant);
+        closeModal();
+        handlePlants();
+        renderKpi()
+    });
+
+    function startEditPlant(plantId) {
+        const plant = plantsList.find((p) => String(p.id) === String(plantId));
+        if (!plant) return;
+
+        editingPlantId = plant.id;
+        clearFormErrors('modify');
+
+        const f = getFormField('modify');
+        f.name.value = plant.name;
+        f.scientific.value = plant.scientificName;
+        f.category.value = plant.category;
+        f.exposition.value = plant.exposition;
+        f.watering.value = plant.watering;
+        f.quantity.value = plant.quantity;
+        f.price.value = plant.price;
+        f.image.value = plant.image;
+
+        openModifyModal();
+    }
+
+    modifyPlantForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!editingPlantId || !validatePlantForm('modify')) return;
+
+        const f = getFormField('modify');
+        plantsList = plantsList.map((plant) => {
+            if (String(plant.id) !== String(editingPlantId)) return plant;
+            return {
+                ...plant,
+                name: f.name.value.trim(),
+                scientificName: f.scientific.value.trim(),
+                category: f.category.value,
+                exposition: f.exposition.value,
+                watering: f.watering.value,
+                quantity: Number(f.quantity.value.trim()),
+                price: Number(f.price.value.trim()),
+                image: f.image.value.trim() || DEFAULT_PLANT_IMAGE
+            };
+        });
+
+        editingPlantId = null;
+        closeModifyModal();
+        handlePlants();
+        renderKpi();
+    });
+
+    function deletePlant(plantId) {
+        const plant = plantsList.find((p) => String(p.id) === String(plantId));
+        if (!plant) return;
+
+        if (!window.confirm(`Voulez-vous vraiment supprimer "${plant.name}" ?`)) return;
+
+        plantsList = plantsList.filter((p) => String(p.id) !== String(plantId));
+        handlePlants();
+        renderKpi();
+    }
+
 })
