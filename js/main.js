@@ -77,20 +77,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function openModal() {
         formModal.classList.remove('hidden');
         formModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden')
     }
     function closeModal() {
         formModal.classList.remove('flex');
         formModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden')
         plantForm.reset();
         clearFormErrors('')
     }
     function openModifyModal() {
         modifyModal.classList.remove('hidden');
         modifyModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden')
     }
     function closeModifyModal() {
         modifyModal.classList.remove('flex');
         modifyModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden')
         modifyPlantForm.reset();
         clearFormErrors('modify');
         editingPlantId = null;
@@ -113,12 +117,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const kpiTotalSpecies = document.getElementById('kpiTotalSpecies');
     const kpiTotalStock = document.getElementById('kpiTotalStock');
     const kpiTotalValue = document.getElementById('kpiTotalValue');
+
+    const storageKey = 'floradesk_plants';
+
+    function savePlantsToStorage() {
+        localStorage.setItem(storageKey, JSON.stringify(plantsList))
+    }
+
     async function init() {
-        plantsList = await loadPlants();
+        const savedPlants = localStorage.getItem(storageKey);
+        if (savedPlants !== null) {
+            try{
+                plantsList = JSON.parse(savedPlants)
+             } catch (error) {
+                plantsList = await loadPlants();
+                savePlantsToStorage();
+             }
+        } else {
+            plantsList = await loadPlants();
+            savePlantsToStorage();
+        }
         filtered = plantsList
         renderPlants(filtered)
         renderKpi()
-        console.log(filtered);
     }
 
     function renderKpi() {
@@ -374,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         plantsList.unshift(newPlant);
+        savePlantsToStorage()
         closeModal();
         handlePlants();
         renderKpi()
@@ -420,6 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         editingPlantId = null;
+        savePlantsToStorage()
         closeModifyModal();
         handlePlants();
         renderKpi();
@@ -432,6 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!window.confirm(`Voulez-vous vraiment supprimer "${plant.name}" ?`)) return;
 
         plantsList = plantsList.filter((p) => String(p.id) !== String(plantId));
+        savePlantsToStorage()
         handlePlants();
         renderKpi();
     }
