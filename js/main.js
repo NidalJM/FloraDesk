@@ -117,12 +117,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const kpiTotalSpecies = document.getElementById('kpiTotalSpecies');
     const kpiTotalStock = document.getElementById('kpiTotalStock');
     const kpiTotalValue = document.getElementById('kpiTotalValue');
+
+    const storageKey = 'floradesk_plants';
+
+    function savePlantsToStorage() {
+        localStorage.setItem(storageKey, JSON.stringify(plantsList))
+    }
+
     async function init() {
-        plantsList = await loadPlants();
+        const savedPlants = localStorage.getItem(storageKey);
+        if (savedPlants !== null) {
+            try{
+                plantsList = JSON.parse(savedPlants)
+             } catch (error) {
+                plantsList = await loadPlants();
+                savePlantsToStorage();
+             }
+        } else {
+            plantsList = await loadPlants();
+            savePlantsToStorage();
+        }
         filtered = plantsList
         renderPlants(filtered)
         renderKpi()
-        console.log(filtered);
     }
 
     function renderKpi() {
@@ -378,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         plantsList.unshift(newPlant);
+        savePlantsToStorage()
         closeModal();
         handlePlants();
         renderKpi()
@@ -424,6 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         editingPlantId = null;
+        savePlantsToStorage()
         closeModifyModal();
         handlePlants();
         renderKpi();
@@ -436,6 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!window.confirm(`Voulez-vous vraiment supprimer "${plant.name}" ?`)) return;
 
         plantsList = plantsList.filter((p) => String(p.id) !== String(plantId));
+        savePlantsToStorage()
         handlePlants();
         renderKpi();
     }
